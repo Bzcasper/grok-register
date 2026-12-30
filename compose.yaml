@@ -27,6 +27,13 @@ services:
     volumes:
       - ./data:/app/data
       - ./logs:/app/logs
+      - ./patches/engine.py:/app/backend/registration/engine.py:ro
+      - ./patches/network_checks.py:/app/backend/integrations/network_checks.py:ro
+      - ./patches/inbox_kitten.py:/app/backend/mailbox/inbox_kitten.py:ro
+      - ./patches/cloudflare_worker.py:/app/backend/mailbox/cloudflare_worker.py:ro
+      - ./patches/utilities.py:/app/backend/mailbox/utilities.py:ro
+      - ./patches/application.py:/app/backend/web/application.py:ro
+      - ./patches/signup_flow.py:/app/backend/registration/signup_flow.py:ro
     shm_size: ${GROK_SHM_SIZE:-1gb}
     security_opt:
       - seccomp=unconfined

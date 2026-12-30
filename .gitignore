@@ -62,3 +62,6 @@ _archive/
 
 # Web console
 front/node_modules/
+logs/
+data/
+*.bak-*

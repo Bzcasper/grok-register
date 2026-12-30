@@ -1,0 +1,18 @@
+services:
+  grok-register:
+    networks:
+      default:
+      proxy-fabric:
+        aliases:
+          - grok-register
+  grokiq-backend:
+    environment:
+      GROKIQ_SSO_PROXY: ${GROKIQ_SSO_PROXY}
+    networks:
+      default:
+      proxy-fabric:
+        aliases:
+          - grokiq-backend
+networks:
+  proxy-fabric:
+    external: true
